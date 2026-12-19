@@ -162,7 +162,7 @@
         <h3>Ae Fond Kiss</h3>
         <p><strong>Rainpark feat. <a href="https://laurasaleh.de/" target="_blank" rel="noopener">Laura Saleh</a></strong> (2012)</p>
         <p class="credit">Liveaufnahme · Recording & Mix</p>
-        <audio controls preload="none">
+        <audio controls preload="metadata">
           <source src="media/ae-fond-kiss.mp3" type="audio/mpeg" />
         </audio>
       </div>
@@ -175,7 +175,7 @@
         <h3>Rostocker FC – Offizielle Hymne</h3>
         <p><strong><a href="https://foolproofband.de/" target="_blank" rel="noopener">Foolproof Partyband</a></strong> (2025)</p>
         <p class="credit">Co-Songwriting, Arrangement, Co-Produktion mit <a href="https://tonstudio-rostock.de/team/leo/" target="_blank" rel="noopener">Leo Sieg</a> (Recording & Mixing)</p>
-        <audio controls preload="none">
+        <audio controls preload="metadata">
           <source src="media/rfc-hymne.mp3" type="audio/mpeg" />
         </audio>
       </div>
@@ -188,7 +188,7 @@
         <h3>Sommer, Sonne, Sand & Meer</h3>
         <p><strong><a href="https://www.andreas-langermann.de/musikprobe" target="_blank" rel="noopener">Langermann</a></strong> (2011)</p>
         <p class="credit">Vorproduktion, musikalische Detailarbeit & Arrangement-Fokus. Co-Produktion mit <a href="https://www.petemusik.de/" target="_blank" rel="noopener">Peter Grützmann</a> (Arrangement, Recording, Mixing)</p>
-        <audio controls preload="none">
+        <audio controls preload="metadata">
           <source src="media/sommer.mp3" type="audio/mpeg" />
         </audio>
       </div>
@@ -201,7 +201,7 @@
         <h3>Sail Away (demo)</h3>
         <p><strong><a href="https://sabinefischmarkt.com/" target="_blank" rel="noopener">Sabine Fischmarkt</a></strong> (2025)</p>
         <p class="credit">Aufnahme & Mix</p>
-        <audio controls preload="none">
+        <audio controls preload="metadata">
           <source src="media/sail-away.mp3" type="audio/mpeg" />
         </audio>
       </div>
@@ -214,7 +214,7 @@
         <h3>The Mountain Path (single edit)</h3>
         <p><strong>Björn Lewin</strong> (2021)</p>
         <p class="credit">Komposition, Arrangement, Co-Produktion mit Harro Triptrap (Sound Design & Mix)</p>
-        <audio controls preload="none">
+        <audio controls preload="metadata">
           <source src="media/mountain-path.mp3" type="audio/mpeg" />
         </audio>
       </div>
@@ -227,7 +227,7 @@
         <h3>These Wounds are hard to Cure (backing track/pre-production)</h3>
         <p><strong>Rainpark</strong> (2019)</p>
         <p class="credit">Vorproduktion & Arrangement</p>
-        <audio controls preload="none">
+        <audio controls preload="metadata">
           <source src="media/these-wounds.mp3" type="audio/mpeg" />
         </audio>
       </div>
@@ -244,5 +244,33 @@
       Foto: <a href="https://www.tonstudio2.de" target="_blank" rel="noopener">Thomas Fink · Studio 2, Schwerin</a>
     </footer>
   </div>
+  <script>
+    // Nur ein Hörbeispiel gleichzeitig. Die Position wird pro Titel gemerkt.
+    (function () {
+      var audios = document.querySelectorAll('audio');
+      var key = function (a) { return 'pos:' + a.querySelector('source').getAttribute('src'); };
+      var last = 0;
+      audios.forEach(function (a) {
+        a.addEventListener('loadedmetadata', function () {
+          var saved = parseFloat(localStorage.getItem(key(a)));
+          if (saved > 0 && saved < a.duration - 2) a.currentTime = saved;
+        });
+        a.addEventListener('timeupdate', function () {
+          var now = Date.now();
+          if (now - last < 1000 && !a.paused) return;
+          last = now;
+          try { localStorage.setItem(key(a), String(a.currentTime)); } catch (e) {}
+        });
+        a.addEventListener('pause', function () {
+          try { localStorage.setItem(key(a), String(a.currentTime)); } catch (e) {}
+        });
+        a.addEventListener('play', function () {
+          audios.forEach(function (other) {
+            if (other !== a && !other.paused) other.pause();
+          });
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
