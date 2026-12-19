@@ -3,50 +3,79 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Björn Lewin – Musiker & Produzent</title>
+  <title>Björn Lewin – Musiker, Songgestalter & Produzent</title>
+  <meta name="description" content="Björn Lewin: Musiker, Songwriter und Produzent. Songgestaltung, Arrangement, Aufnahme und Mix – Musik, die gemeinsam entsteht." />
+  <meta property="og:title" content="Björn Lewin – Musiker, Songgestalter & Produzent" />
+  <meta property="og:description" content="Musik mit Menschen – für Menschen. Songgestaltung, Arrangement, Aufnahme und Mix." />
+  <meta property="og:image" content="media/portrait01.webp" />
   <style>
+    :root {
+      --bg: #1e1e1e;
+      --text: #f0f0f0;
+      --muted: #aaa;
+      --line: #444;
+      --accent: #ff8c42;
+    }
+
+    * { box-sizing: border-box; }
+
     body {
       margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-      background-color: #1e1e1e;
-      color: #f0f0f0;
-      line-height: 1.6;
       padding: 2rem;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
     }
 
-    .container {
-      max-width: 800px;
-      margin: auto;
-    }
+    .container { max-width: 800px; margin: 0 auto; }
 
-    h1 {
-      font-size: 2em;
-      margin-bottom: 0.2em;
-      color: #f0f0f0;
-    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover, a:focus { text-decoration: underline; }
 
-    .subtitle {
-      font-style: italic;
-      color: #aaa;
-      margin-bottom: 1.5em;
+    .lang { text-align: right; margin: 0 0 1rem; font-size: 0.95em; }
+
+    h1 { font-size: 2em; margin: 0 0 0.2em; }
+    h2 { font-size: 1.4em; margin: 0 0 0.5rem; }
+    h3 { margin: 0 0 0.3rem; font-size: 1.1em; }
+
+    .subtitle { font-style: italic; color: var(--muted); margin: 0 0 1.5em; }
+
+    .portrait {
+      width: 100%;
+      max-width: 300px;
+      border-radius: 6px;
+      margin: 0 0 1.5rem;
+      display: block;
     }
 
     blockquote {
-      border-left: 3px solid #ff8c42;
+      border-left: 3px solid var(--accent);
       padding-left: 1em;
-      color: #ff8c42;
+      color: var(--accent);
       font-variant: small-caps;
       font-size: 1.2em;
-      font-style: normal;
       margin: 1em 0 2em;
     }
 
-    p {
-      margin: 1em 0;
+    .role {
+      color: var(--muted);
+      margin: 1rem 0 0;
     }
 
-    section {
+    .cta {
+      display: inline-block;
+      margin-top: 1rem;
+      padding: 0.6em 1.2em;
+      border: 1px solid var(--accent);
+      border-radius: 4px;
+      color: var(--accent);
+    }
+    .cta:hover { background: var(--accent); color: var(--bg); text-decoration: none; }
+
+    hr { margin: 3.5rem 0 2rem; border: none; border-top: 1px solid var(--line); }
+
+    .example {
       display: flex;
       align-items: flex-start;
       gap: 1.5rem;
@@ -54,10 +83,12 @@
       flex-wrap: wrap;
     }
 
+    .example .text { flex: 1; min-width: 250px; }
+
     .cover {
       width: 5em;
       height: 5em;
-      background-color: #333;
+      background: #333;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -65,33 +96,36 @@
       color: #999;
       border-radius: 4px;
       flex-shrink: 0;
+      object-fit: cover;
     }
 
-    audio {
-      width: 100%;
-      margin-top: 1em;
+    .example p { margin: 0.3rem 0; }
+    .credit { color: var(--muted); font-size: 0.95em; }
+
+    audio { width: 100%; margin-top: 0.8em; }
+
+    footer {
+      margin-top: 3rem;
+      font-size: 0.9em;
+      color: #999;
+      text-align: center;
     }
 
     @media (max-width: 600px) {
-      body {
-        padding: 1rem;
-      }
-
-      section {
-        flex-direction: column;
-      }
+      body { padding: 1rem; }
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <p style="text-align: right; margin-top: 0; margin-bottom: 1rem;">
-      <a href="index-en.html" style="color: #ff8c42; text-decoration: none;">🇬🇧 English version</a>
+    <p class="lang">
+      <a href="index-en.html">🇬🇧 English version</a>
     </p>
 
     <h1>Björn Lewin</h1>
-    <div class="subtitle">Musiker, Songgestalter, kreativer Produzent</div>
-    <img src="media/portrait01.webp" alt="Björn Lewin" style="width: 100%; max-width: 300px; border-radius: 6px; margin-bottom: 1.5rem;" />
+    <p class="subtitle">Musiker, Songgestalter, kreativer Produzent</p>
+
+    <img class="portrait" src="media/portrait01.webp" alt="Björn Lewin" />
 
     <blockquote>Musik mit Menschen – für Menschen.</blockquote>
 
@@ -102,6 +136,10 @@
       Denn Musik entsteht gemeinsam. Sie braucht Menschen, die zuhören – auch jenseits der Töne.
     </p>
 
+    <p class="role">
+      Ich arbeite an Songs von der ersten Idee bis zur fertigen Aufnahme: Songgestaltung, Arrangement, Aufnahme und Mix.
+    </p>
+
     <p>
       Wenn etwas in dir gehört werden will,<br>
       finden wir gemeinsam heraus, wie es klingen kann.<br>
@@ -109,99 +147,101 @@
       und du merkst: Ja. Genau so.
     </p>
 
-    <hr style="margin-top: 4rem; margin-bottom: 2rem; border: none; border-top: 1px solid #444;" />
+    <p>
+      <a class="cta" href="leistungen.html">Was ich konkret anbiete</a>
+    </p>
 
-    <h2 style="margin-bottom: 0.5rem;">Hörbeispiele</h2>
+    <hr />
+
+    <h2>Hörbeispiele</h2>
 
     <!-- Ae Fond Kiss -->
-    <section>
+    <section class="example">
       <img src="media/ae-fond-kiss.webp" alt="Cover Ae Fond Kiss" class="cover" />
-      <div style="flex: 1; min-width: 250px;">
-        <h3 style="margin-top: 0;">Ae Fond Kiss</h3>
-        <p><strong>Rainpark feat. <a href="https://laurasaleh.de/" target="_blank" style="color: #ff8c42;">Laura Saleh</a></strong> (2012)<br>
-        Liveaufnahme · Recording & Mix</p>
-        <audio controls>
+      <div class="text">
+        <h3>Ae Fond Kiss</h3>
+        <p><strong>Rainpark feat. <a href="https://laurasaleh.de/" target="_blank" rel="noopener">Laura Saleh</a></strong> (2012)</p>
+        <p class="credit">Liveaufnahme · Recording & Mix</p>
+        <audio controls preload="none">
           <source src="media/ae-fond-kiss.mp3" type="audio/mpeg" />
-          Dein Browser unterstützt das Audioelement nicht.
         </audio>
       </div>
     </section>
 
     <!-- RFC Hymne -->
-    <section>
+    <section class="example">
       <img src="media/rfc-hymne.jpeg" alt="Cover Rostocker FC Hymne" class="cover" />
-      <div style="flex: 1; min-width: 250px;">
-        <h3 style="margin-top: 0;">Rostocker FC – Offizielle Hymne</h3>
-        <p><strong>Foolproof Partyband</strong> (2025)<br>
-        Co-Songwriting, Arrangement, Co-Produktion mit 
-        <a href="https://tonstudio-rostock.de/team/leo/" target="_blank" style="color: #ff8c42;">Leo Sieg</a> (Recording & Mixing) und 
-        <a href="https://foolproofband.de/" target="_blank" style="color: #ff8c42;">Foolproof Partyband</a></p>
-        <audio controls>
+      <div class="text">
+        <h3>Rostocker FC – Offizielle Hymne</h3>
+        <p><strong><a href="https://foolproofband.de/" target="_blank" rel="noopener">Foolproof Partyband</a></strong> (2025)</p>
+        <p class="credit">Co-Songwriting, Arrangement, Co-Produktion mit <a href="https://tonstudio-rostock.de/team/leo/" target="_blank" rel="noopener">Leo Sieg</a> (Recording & Mixing)</p>
+        <audio controls preload="none">
           <source src="media/rfc-hymne.mp3" type="audio/mpeg" />
-          Dein Browser unterstützt das Audioelement nicht.
         </audio>
       </div>
     </section>
 
     <!-- Sommer, Sonne, Sand & Meer -->
-    <section>
+    <section class="example">
       <img src="media/sommer.webp" alt="Cover Sommer, Sonne, Sand & Meer" class="cover" />
-      <div style="flex: 1; min-width: 250px;">
-        <h3 style="margin-top: 0;">Sommer, Sonne, Sand & Meer</h3>
-        <p><strong><a href="https://www.andreas-langermann.de/musikprobe" target="_blank" style="color: #ff8c42;">Langermann</a></strong> (2011)<br>
-        Vorproduktion, musikalische Detailarbeit & Arrangement-Fokus.<br>
-        Co-Produktion mit <a href="https://www.petemusik.de/" target="_blank" style="color: #ff8c42;">Peter Grützmann</a> (Arrangement, Recording, Mixing)</p>
-        <audio controls>
+      <div class="text">
+        <h3>Sommer, Sonne, Sand & Meer</h3>
+        <p><strong><a href="https://www.andreas-langermann.de/musikprobe" target="_blank" rel="noopener">Langermann</a></strong> (2011)</p>
+        <p class="credit">Vorproduktion, musikalische Detailarbeit & Arrangement-Fokus. Co-Produktion mit <a href="https://www.petemusik.de/" target="_blank" rel="noopener">Peter Grützmann</a> (Arrangement, Recording, Mixing)</p>
+        <audio controls preload="none">
           <source src="media/sommer.mp3" type="audio/mpeg" />
-          Dein Browser unterstützt das Audioelement nicht.
         </audio>
       </div>
     </section>
 
     <!-- Sail Away -->
-    <section>
+    <section class="example">
       <img src="media/sail-away.webp" alt="Cover Sail Away" class="cover" />
-      <div style="flex: 1; min-width: 250px;">
-        <h3 style="margin-top: 0;">Sail Away (demo)</h3>
-        <p><a href="https://sabinefischmarkt.com/"  target="_blank" style="color: #ff8c42;"><strong>Sabine Fischmarkt</strong></a> (2025)<br>
-        Aufnahme & Mix</p>
-        <audio controls>
+      <div class="text">
+        <h3>Sail Away (demo)</h3>
+        <p><strong><a href="https://sabinefischmarkt.com/" target="_blank" rel="noopener">Sabine Fischmarkt</a></strong> (2025)</p>
+        <p class="credit">Aufnahme & Mix</p>
+        <audio controls preload="none">
           <source src="media/sail-away.mp3" type="audio/mpeg" />
-          Dein Browser unterstützt das Audioelement nicht.
         </audio>
       </div>
     </section>
 
     <!-- The Mountain Path -->
-    <section>
+    <section class="example">
       <img src="media/mountain-path.webp" alt="Cover The Mountain Path" class="cover" />
-      <div style="flex: 1; min-width: 250px;">
-        <h3 style="margin-top: 0;">The Mountain Path (single edit)</h3>
-        <p><strong>Björn Lewin</strong> (2021)<br>
-        Komposition, Arrangement, Co-Produktion mit Harro Triptrap (Sound Design & Mix)</p>
-        <audio controls>
+      <div class="text">
+        <h3>The Mountain Path (single edit)</h3>
+        <p><strong>Björn Lewin</strong> (2021)</p>
+        <p class="credit">Komposition, Arrangement, Co-Produktion mit Harro Triptrap (Sound Design & Mix)</p>
+        <audio controls preload="none">
           <source src="media/mountain-path.mp3" type="audio/mpeg" />
-          Dein Browser unterstützt das Audioelement nicht.
         </audio>
       </div>
     </section>
 
     <!-- These Wounds -->
-    <section>
-      <div class="cover">🎵</div>
-      <div style="flex: 1; min-width: 250px;">
-        <h3 style="margin-top: 0;">These Wounds are hard to Cure (backing track/pre-production)</h3>
-        <p><strong>Rainpark</strong> (2019)<br>
-        Vorproduktion & Arrangement</p>
-        <audio controls>
+    <section class="example">
+      <div class="cover" aria-hidden="true">🎵</div>
+      <div class="text">
+        <h3>These Wounds are hard to Cure (backing track/pre-production)</h3>
+        <p><strong>Rainpark</strong> (2019)</p>
+        <p class="credit">Vorproduktion & Arrangement</p>
+        <audio controls preload="none">
           <source src="media/these-wounds.mp3" type="audio/mpeg" />
-          Dein Browser unterstützt das Audioelement nicht.
         </audio>
       </div>
     </section>
 
-    <footer style="margin-top: 3rem; font-size: 0.9em; color: #999; text-align: center;">
-      Foto: <a href="https://www.tonstudio2.de" target="_blank" style="color: #ff8c42;">Thomas Fink · Studio 2, Schwerin</a>
+    <hr />
+
+    <p>
+      Interesse an einem Song, einer Aufnahme oder einer Zusammenarbeit?<br>
+      Schreib mir: <a href="mailto:kontakt@derbjoernmachtdiemusik.de">kontakt@derbjoernmachtdiemusik.de</a>
+    </p>
+
+    <footer>
+      Foto: <a href="https://www.tonstudio2.de" target="_blank" rel="noopener">Thomas Fink · Studio 2, Schwerin</a>
     </footer>
   </div>
 </body>
