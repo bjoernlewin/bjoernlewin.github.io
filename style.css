@@ -109,6 +109,13 @@ audio { width: 100%; margin-top: 0.8em; }
 .downloads th { text-align: left; font-weight: normal; }
 .downloads th, .downloads td { padding: 0.8em 0.8em 0.8em 0; border-top: 1px solid var(--line); vertical-align: top; }
 
+/* Hinweis auf eine Aufnahme (Link zu YouTube) */
+.listen { display: flex; align-items: center; gap: 1rem; margin: 1.5rem 0; padding: 1rem; border: 1px solid var(--line); border-radius: 6px; color: var(--text); line-height: 1.45; }
+.listen:hover, .listen:focus { border-color: var(--accent); text-decoration: none; }
+.listen small { color: var(--muted); font-size: 0.9em; }
+.play { flex: none; width: 48px; height: 48px; border-radius: 50%; background: var(--rot, var(--accent)); display: grid; place-items: center; }
+.play::before { content: ""; margin-left: 4px; border-left: 15px solid #fff3e6; border-top: 9px solid transparent; border-bottom: 9px solid transparent; }
+
 footer { margin-top: 3rem; font-size: 0.9em; color: #999; text-align: center; }
 
 @media (max-width: 600px) {
