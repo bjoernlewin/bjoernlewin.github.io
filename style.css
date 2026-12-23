@@ -127,3 +127,11 @@ footer { margin-top: 3rem; font-size: 0.9em; color: #999; text-align: center; }
 @media (max-width: 600px) {
   body { padding: 1rem; }
 }
+
+/* Notenseite: alternative Fassung als eingerückter Zusatz */
+.mini { font-size: 0.85em; }
+.alt { margin: 2.2rem 0 1rem; padding: 0.1rem 0 0.1rem 1.1rem; border-left: 3px solid var(--rot, var(--accent)); scroll-margin-top: 1rem; }
+.alt h3 { margin: 0 0 0.35rem; }
+.alt p { margin: 0 0 0.3rem; line-height: 1.45; }
+.alt .links { display: flex; flex-wrap: wrap; gap: 0 1.4rem; margin-top: 0.6rem; }
+.alt audio { margin: 0.4rem 0; }
