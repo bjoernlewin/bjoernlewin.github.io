@@ -109,6 +109,12 @@ audio { width: 100%; margin-top: 0.8em; }
 .downloads th { text-align: left; font-weight: normal; }
 .downloads th, .downloads td { padding: 0.8em 0.8em 0.8em 0; border-top: 1px solid var(--line); vertical-align: top; }
 
+/* Playbacks zum Mitspielen */
+.mt { margin-top: 2.5rem; }
+.playback { margin: 1.5rem 0; }
+.playback p { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; margin: 0; }
+.playback audio { margin-top: 0.4em; }
+
 /* Hinweis auf eine Aufnahme (Link zu YouTube) */
 .listen { display: flex; align-items: center; gap: 1rem; margin: 1.5rem 0; padding: 1rem; border: 1px solid var(--line); border-radius: 6px; color: var(--text); line-height: 1.45; }
 .listen:hover, .listen:focus { border-color: var(--accent); text-decoration: none; }
