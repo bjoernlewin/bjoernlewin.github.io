@@ -135,3 +135,12 @@ footer { margin-top: 3rem; font-size: 0.9em; color: #999; text-align: center; }
 .alt p { margin: 0 0 0.3rem; line-height: 1.45; }
 .alt .links { display: flex; flex-wrap: wrap; gap: 0 1.4rem; margin-top: 0.6rem; }
 .alt audio { margin: 0.4rem 0; }
+
+/* Leistungsseite: Text zum Aufklappen */
+.mehr summary { display: inline-block; padding: 0.4em 0; color: var(--accent); cursor: pointer; list-style: none; }
+.mehr summary::-webkit-details-marker { display: none; }
+.mehr summary::after { content: " ▾"; }
+.mehr[open] summary::after { content: " ▴"; }
+.mehr .zu, .mehr[open] .auf { display: none; }
+.mehr[open] .zu { display: inline; }
+.mehr p { margin: 0.4rem 0 1rem; padding-left: 1rem; border-left: 2px solid var(--line); }
