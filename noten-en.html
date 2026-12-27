@@ -7,7 +7,7 @@
   <meta name="description" content="“Alle Jahre wieder” for three guitars and the original version of “Silent Night” in four keys, as PDF downloads." />
   <meta property="og:title" content="Free Sheet Music – Björn Lewin" />
   <meta property="og:image" content="https://bjoernlewin.github.io/media/portrait01.webp" />
-  <link rel="stylesheet" href="style.css?v=5" />
+  <link rel="stylesheet" href="style.css?v=7" />
   <link rel="stylesheet" href="weihnachten.css?v=4" />
 </head>
 <body>
@@ -33,7 +33,8 @@
 
       <p><a class="cta" href="media/noten/Alle-Jahre-wieder_alle-Stimmen.pdf">Everything in one PDF (8 pages)</a></p>
 
-      <p>Or just the pages you need:</p>
+      <details class="klapp">
+        <summary><span><strong>Single parts</strong><br><small>Score, notation and tab for each guitar</small></span></summary>
       <table class="downloads">
         <tr><th scope="row">Score: all three parts</th><td colspan="2"><a href="media/noten/Alle-Jahre-wieder_Partitur.pdf">Notation and tab</a></td></tr>
         <tr><th scope="row">Guitar 1: melody</th><td><a href="media/noten/Alle-Jahre-wieder_Gitarre-1_Noten.pdf">Notation</a></td><td><a href="media/noten/Alle-Jahre-wieder_Gitarre-1_Tabulatur.pdf">Tab</a></td></tr>
@@ -41,8 +42,19 @@
         <tr><th scope="row">Guitar 3: low part<br><a class="mini" href="#alternativ">Alternative version</a></th><td><a href="media/noten/Alle-Jahre-wieder_Gitarre-3_Noten.pdf">Notation</a></td><td><a href="media/noten/Alle-Jahre-wieder_Gitarre-3_Tabulatur.pdf">Tab</a></td></tr>
       </table>
       <p class="credit">Tab shows which string to press at which fret.</p>
-
-      <h3 class="mt">Play along</h3>
+      <div class="alt" id="alternativ">
+        <h3>Guitar 3: alternative version</h3>
+        <p>For anyone who still finds fretting difficult, or who prefers the traditional harmony. The other two parts stay the same.</p>
+        <p class="credit"><small>(Bars 3 and 4: open strings E, A and D only. Bar 3: A minor instead of F major.)</small></p>
+        <p class="links"><a href="media/noten/Alle-Jahre-wieder_Gitarre-3-alternativ_Noten.pdf">Notation</a> <a href="media/noten/Alle-Jahre-wieder_Gitarre-3-alternativ_Tabulatur.pdf">Tab</a> <a href="media/noten/Alle-Jahre-wieder_Gitarre-3-alternativ_Hoerbeispiel.mp3" download>Download MP3</a></p>
+        <audio controls preload="metadata" aria-label="Audio example with the alternative low part">
+          <source src="media/noten/Alle-Jahre-wieder_Gitarre-3-alternativ_Hoerbeispiel.mp3" type="audio/mpeg" />
+        </audio>
+        <p class="credit"><small>To play along, use the track for the low part.</small></p>
+      </div>
+      </details>
+      <details class="klapp">
+        <summary><span><strong>Play along</strong><br><small>Backing tracks that leave out your part</small></span></summary>
       <p>Each track leaves out one part, and that one is yours. Four clicks to count you in, then three times through.</p>
       <div class="playback">
         <p><strong>You play the low part (guitar 3)</strong> <a href="media/noten/Alle-Jahre-wieder_Playback-ohne-Gitarre-3.mp3" download>Download MP3</a></p>
@@ -69,16 +81,7 @@
         </audio>
         <p class="credit">First the low part, then the middle part, then the melody, with no break in between.</p>
       </div>
-      <div class="alt" id="alternativ">
-        <h3>Guitar 3: alternative version</h3>
-        <p>For anyone who still finds fretting difficult, or who prefers the traditional harmony. The other two parts stay the same.</p>
-        <p class="credit"><small>(Bars 3 and 4: open strings E, A and D only. Bar 3: A minor instead of F major.)</small></p>
-        <p class="links"><a href="media/noten/Alle-Jahre-wieder_Gitarre-3-alternativ_Noten.pdf">Notation</a> <a href="media/noten/Alle-Jahre-wieder_Gitarre-3-alternativ_Tabulatur.pdf">Tab</a> <a href="media/noten/Alle-Jahre-wieder_Gitarre-3-alternativ_Hoerbeispiel.mp3" download>Download MP3</a></p>
-        <audio controls preload="metadata" aria-label="Audio example with the alternative low part">
-          <source src="media/noten/Alle-Jahre-wieder_Gitarre-3-alternativ_Hoerbeispiel.mp3" type="audio/mpeg" />
-        </audio>
-        <p class="credit"><small>To play along, use the first track above.</small></p>
-      </div>
+      </details>
     </section>
 
     <hr />
@@ -110,6 +113,14 @@
     </p>
   </div>
   <script>
+    // Direktlink (z. B. #alternativ) klappt den passenden Bereich auf
+    function aufklappen() {
+      var ziel = location.hash && document.getElementById(location.hash.slice(1));
+      var box = ziel && ziel.closest('details');
+      if (box) { box.open = true; ziel.scrollIntoView(); }
+    }
+    window.addEventListener('hashchange', aufklappen);
+    aufklappen();
     // Immer nur eine Aufnahme gleichzeitig
     document.addEventListener('play', function (e) {
       document.querySelectorAll('audio').forEach(function (a) { if (a !== e.target) a.pause(); });

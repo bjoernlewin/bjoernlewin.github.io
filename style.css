@@ -144,3 +144,15 @@ footer { margin-top: 3rem; font-size: 0.9em; color: #999; text-align: center; }
 .mehr .zu, .mehr[open] .auf { display: none; }
 .mehr[open] .zu { display: inline; }
 .mehr p { margin: 0.4rem 0 1rem; padding-left: 1rem; border-left: 2px solid var(--line); }
+
+/* Notenseite: Einzelstimmen und Playbacks zum Aufklappen */
+.klapp { border-top: 1px solid var(--line); }
+.klapp:last-of-type { border-bottom: 1px solid var(--line); }
+.klapp summary { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.9em 0; cursor: pointer; list-style: none; line-height: 1.4; }
+.klapp summary::-webkit-details-marker { display: none; }
+.klapp summary strong { color: var(--accent); font-size: 1.1em; }
+.klapp summary small { color: var(--muted); font-size: 0.9em; }
+.klapp summary::after { content: "▾"; color: var(--accent); font-size: 1.4em; }
+.klapp[open] summary::after { content: "▴"; }
+.klapp[open] { padding-bottom: 1.2rem; }
+p + .klapp { margin-top: 1.8rem; }
