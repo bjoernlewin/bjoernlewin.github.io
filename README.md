@@ -5,4 +5,4 @@ Erstellt mit HTML & CSS, gehostet über GitHub Pages.
 
 Der Fokus liegt auf Klarheit, Tiefe und musikalischer Zusammenarbeit.
 
-👉 Live-Version: https://bjoernlewin.github.io/
+👉 Live-Version: https://bjoernlewin.de/
